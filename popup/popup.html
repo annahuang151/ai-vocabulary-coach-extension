@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Vocabulary Coach</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📚 AI Vocabulary Coach</h1>
+      <p class="subtitle">Learn words naturally while browsing</p>
+    </header>
+    
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-number" id="totalWords">0</span>
+        <span class="stat-label">Words</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="wordsToReview">0</span>
+        <span class="stat-label">To Review</span>
+      </div>
+    </div>
+    
+    <div class="quick-add">
+      <input type="text" id="wordInput" placeholder="Add a new word...">
+      <button id="addBtn">Add</button>
+    </div>
+    
+    <div class="actions">
+      <button class="btn-primary" id="startPracticeBtn">
+        🎯 Start Practice
+      </button>
+      <button class="btn-secondary" id="openSidePanelBtn">
+        📖 Open Library
+      </button>
+      <button class="btn-settings" id="settingsBtn">
+        ⚙️ Settings
+      </button>
+    </div>
+    
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal" style="display: none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>⚙️ Settings</h3>
+          <button class="close-btn" id="closeSettings">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="setting-group">
+            <label for="apiKeyInput">Gemini API Key:</label>
+            <input type="password" id="apiKeyInput" placeholder="Enter your Gemini API key...">
+            <small>Get your API key from <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a></small>
+          </div>
+          <div class="setting-actions">
+            <button class="btn-primary" id="saveApiKey">Save</button>
+            <button class="btn-secondary" id="testApiKey">Test Connection</button>
+            <button class="btn-secondary" id="testTranslation">Test Translation</button>
+          </div>
+          <div id="apiStatus" class="status-message"></div>
+          
+          <div class="setting-group">
+            <label>Chinese Translations:</label>
+            <p><small>Generate Chinese translations for existing words that don't have them yet.</small></p>
+            <button class="btn-secondary" id="generateChineseBtn">Generate Chinese Definitions</button>
+            <div id="chineseStatus" class="status-message"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="recent-words" id="recentWords">
+      <h3>Recent Words</h3>
+      <div id="recentList">
+        <p class="empty-state">No words yet. Select text on any webpage to start!</p>
+      </div>
+    </div>
+  </div>
+  
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

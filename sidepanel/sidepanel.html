@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Vocabulary Coach</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <h1>
+          <span>📚</span>
+          AI Vocabulary Coach
+        </h1>
+        <p>Learn smarter with AI-powered vocabulary practice</p>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-tab="library">
+          <span class="nav-tab-icon">📖</span>
+          Library
+        </button>
+        <button class="nav-tab" data-tab="practice">
+          <span class="nav-tab-icon">🎯</span>
+          Practice
+        </button>
+        <button class="nav-tab" data-tab="stats">
+          <span class="nav-tab-icon">📊</span>
+          Statistics
+        </button>
+      </div>
+
+      <!-- Content Area -->
+      <div class="content-area">
+        <!-- Library Section -->
+        <div id="library-section" class="content-section active">
+          <div class="library-controls">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search words, definitions, or context..."
+              />
+              <button class="clear-search" id="clearSearch">✕</button>
+            </div>
+
+            <div class="filter-row">
+              <select id="sortFilter">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="alphabetical">A-Z</option>
+                <option value="review">Needs Review</option>
+              </select>
+
+              <select id="difficultyFilter">
+                <option value="all">All Difficulties</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="word-list" id="wordList">
+            <!-- Words will be dynamically loaded here -->
+            <div class="loading-container">
+              <div class="spinner"></div>
+              <p>Loading your vocabulary...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Practice Section -->
+        <div id="practice-section" class="content-section">
+          <div
+            class="progress-container"
+            id="progressContainer"
+            style="display: none"
+          >
+            <div class="progress-text" id="progressText">Question 1 of 10</div>
+            <div class="progress-bar">
+              <div
+                class="progress-fill"
+                id="progressFill"
+                style="width: 10%"
+              ></div>
+            </div>
+          </div>
+
+          <div class="practice-card" id="practiceCard">
+            <div class="empty-state">
+              <div class="empty-state-icon">🎯</div>
+              <div class="empty-state-title">Ready to Practice?</div>
+              <div class="empty-state-text">
+                Click "Start Practice" to begin reviewing your vocabulary with
+                AI-powered exercises.
+              </div>
+              <button
+                class="btn-practice"
+                id="startPracticeBtn"
+                style="margin-top: 20px"
+              >
+                Start Practice Session
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div id="stats-section" class="content-section">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-number" id="totalWordsCount">0</span>
+              <span class="stat-label">Total Words</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" id="wordsLearnedCount">0</span>
+              <span class="stat-label">Words Learned</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" id="streakDaysCount">0</span>
+              <span class="stat-label">Day Streak</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" id="accuracyRate">0%</span>
+              <span class="stat-label">Accuracy Rate</span>
+            </div>
+          </div>
+
+          <div class="recent-activity-section">
+            <h3>📈 Recent Activity</h3>
+            <div id="recentActivity">
+              <div class="empty-state">
+                <div class="empty-state-icon">📊</div>
+                <div class="empty-state-title">No Activity Yet</div>
+                <div class="empty-state-text">
+                  Start practicing to see your learning progress here.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>
