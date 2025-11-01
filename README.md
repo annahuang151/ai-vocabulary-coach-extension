@@ -2,6 +2,8 @@
 
 A Chrome extension that helps you learn vocabulary while browsing the web. Powered by Google's Gemini AI with English and Chinese support.
 
+Demo Video: https://www.youtube.com/watch?v=tDRfQvjrVd0
+
 ## What it does
 
 This extension makes vocabulary learning effortless. When you encounter an unknown word while reading online, just select it and add it to your personal vocabulary collection. The extension automatically generates definitions in English and Chinese, then helps you practice with interactive exercises.
